@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>制造企业AI转型解决方案｜成塾数科</title>
+<style>
+  :root{
+    --ink:#20302B; --ink-2:#3A4C47; --muted:#5E6E68;
+    --teal-900:#0B4F43; --teal-700:#0E7A66; --teal-600:#0F8F76; --teal-500:#10A886;
+    --mint-50:#F0FAF7; --mint-100:#E4F4EF; --mint-200:#D3ECE3; --mint-300:#B8DFD2;
+    --line:#DCE7E3; --card:#FFFFFF;
+    --grad:linear-gradient(135deg,#10A886 0%,#0E7A66 100%);
+    --grad-soft:linear-gradient(135deg,#E4F4EF 0%,#D3ECE3 100%);
+    --shadow:0 1px 2px rgba(16,90,70,.06),0 10px 28px rgba(16,90,70,.07);
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:"Microsoft YaHei","PingFang SC","Noto Sans SC",-apple-system,sans-serif;
+    background:#FAFCFB; color:var(--ink); font-size:15.5px; line-height:1.8;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 进度条 */
+  #progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--grad);z-index:1001;transition:width .1s linear}
+  /* 吸顶目录 */
+  #topNav{
+    position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;align-items:center;gap:16px;height:56px}
+  .nav-brand{font-weight:700;color:var(--teal-900);font-size:15px;white-space:nowrap;letter-spacing:.5px}
+  .nav-brand b{color:var(--teal-600)}
+  .nav-links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{
+    flex-shrink:0;text-decoration:none;color:var(--muted);font-size:13.5px;
+    padding:6px 10px;border-radius:8px;transition:all .2s;
+  }
+  .nav-links a:hover{color:var(--teal-700);background:var(--mint-50)}
+  .nav-links a.active{color:var(--teal-700);background:var(--mint-100);font-weight:600}
+  .nav-toggle{
+    flex-shrink:0;border:1px solid var(--line);background:#fff;color:var(--teal-700);
+    font-size:13px;padding:6px 12px;border-radius:8px;cursor:pointer;transition:all .2s;
+  }
+  .nav-toggle:hover{background:var(--mint-100);border-color:var(--mint-300)}
+  /* 主容器 */
+  .container{max-width:1100px;margin:0 auto;padding:0 24px}
+  /* Hero */
+  .hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FFFFFF 0%,#F0FAF7 100%)}
+  .hero::before,.hero::after{
+    content:"";position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none;
+  }
+  .hero::before{width:520px;height:520px;background:radial-gradient(circle,#D3ECE3,transparent 65%);top:-180px;right:-120px}
+  .hero::after{width:420px;height:420px;background:radial-gradient(circle,#E4F4EF,transparent 65%);bottom:-160px;left:-100px}
+  .hero-inner{position:relative;z-index:1;max-width:1100px;margin:0 auto;padding:84px 24px 64px}
+  .hero-tag{
+    display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--teal-700);
+    background:var(--mint-100);border:1px solid var(--mint-200);padding:6px 14px;border-radius:999px;
+    letter-spacing:2px;margin-bottom:22px;
+  }
+  .hero-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--teal-500)}
+  .hero h1{font-size:44px;line-height:1.3;color:var(--teal-900);letter-spacing:1px;margin-bottom:18px}
+  .hero h1 .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero-sub{font-size:17px;color:var(--ink-2);max-width:720px;margin-bottom:34px}
+  .hero-chips{display:flex;flex-wrap:wrap;gap:10px}
+  .hero-chips span{
+    font-size:13.5px;color:var(--teal-700);background:#fff;border:1px solid var(--mint-200);
+    padding:8px 16px;border-radius:10px;box-shadow:0 2px 8px rgba(16,90,70,.05);
+  }
+  /* 章节 */
+  section{scroll-margin-top:76px;padding:52px 0 8px}
+  .sec-head{
+    background:var(--grad-soft);border-radius:var(--radius);padding:20px 26px;margin-bottom:26px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .sec-no{
+    flex-shrink:0;width:44px;height:44px;border-radius:12px;background:var(--grad);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:19px;font-weight:700;
+  }
+  .sec-head h2{color:var(--teal-900);font-size:23px;letter-spacing:1px;line-height:1.4}
+  .sec-head p{color:var(--teal-700);font-size:13.5px;margin-top:2px}
+  h3{color:var(--teal-900);font-size:18px;margin:0 0 12px;letter-spacing:.5px}
+  p{margin-bottom:12px}
+  p.justify{text-align:justify;text-justify:inter-ideograph}
+  /* 卡片 */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px}
+  .card-sub{font-size:13px;color:var(--muted);letter-spacing:2px;margin-bottom:6px}
+  /* 对比卡片 */
+  .vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch;margin-bottom:22px}
+  .vs-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;box-shadow:var(--shadow)}
+  .vs-card .vs-label{display:inline-block;font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:12px;letter-spacing:1px}
+  .vs-card.past .vs-label{background:var(--mint-100);color:var(--teal-700)}
+  .vs-card.future .vs-label{background:var(--teal-700);color:#fff}
+  .vs-card h4{font-size:17px;color:var(--ink);margin-bottom:14px}
+  .vs-card ul{list-style:none}
+  .vs-card ul li{position:relative;padding-left:20px;margin-bottom:8px;font-size:15px}
+  .vs-card ul li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--teal-500)}
+  .vs-arrow{display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--teal-500);font-weight:700}
+  .vs-foot{text-align:center;font-size:14px;color:var(--muted);margin:-8px 0 22px}
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 18px}
+  .chips span{background:var(--mint-50);border:1px solid var(--mint-200);color:var(--teal-700);font-size:14px;padding:7px 14px;border-radius:10px}
+  /* 表格 */
+  .tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);margin:14px 0 20px;background:#fff}
+  table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px}
+  th,td{padding:12px 16px;text-align:left;vertical-align:top;border-bottom:1px solid #EAF1EE}
+  thead th{background:var(--mint-100);color:var(--teal-900);font-weight:700;white-space:nowrap;letter-spacing:.5px}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even){background:#F8FBFA}
+  td b{color:var(--teal-700)}
+  .tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;letter-spacing:1px}
+  .tag-l1{background:var(--mint-50);color:var(--teal-600)}
+  .tag-l2{background:var(--mint-100);color:var(--teal-700)}
+  .tag-l3{background:var(--mint-200);color:var(--teal-900)}
+  .tag-l4{background:var(--teal-700);color:#fff}
+  /* 阶梯图 */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0 8px}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);
+    padding:0 0 20px;overflow:hidden;position:relative;
+  }
+  .step .bar{height:10px;border-radius:0 0 6px 6px;background:var(--grad);opacity:.85;margin-bottom:16px}
+  .step:nth-child(1) .bar{height:10px;background:#BFE3D6}
+  .step:nth-child(2) .bar{height:14px;background:#9ED4C2}
+  .step:nth-child(3) .bar{height:18px;background:#6CBFA8}
+  .step:nth-child(4) .bar{height:22px;background:var(--teal-600)}
+  .step-body{padding:0 20px}
+  .step .lv{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .step .lv b{font-size:16px;color:var(--teal-900)}
+  .step .who{font-size:13px;color:var(--muted);margin-bottom:8px}
+  .step .goal{font-size:14.5px;color:var(--ink-2)}
+  .step-note{font-size:13.5px;color:var(--muted);margin:10px 0 0;text-align:center}
+  /* 观点 callout */
+  .callout{
+    background:var(--grad-soft);border:1px solid var(--mint-200);border-radius:var(--radius);
+    padding:14px 18px;margin:12px 0;position:relative;
+  }
+  .callout .co-label{display:inline-block;font-size:12.5px;font-weight:700;color:#fff;background:var(--teal-700);padding:3px 12px;border-radius:999px;letter-spacing:2px;margin-bottom:10px}
+  .callout p{font-size:16px;color:var(--teal-900);font-weight:600;margin-bottom:6px}
+  .callout .co-sub{font-size:14.5px;color:var(--teal-700);font-weight:400}
+  .callout.plain{background:#fff}
+  .callout.plain p{color:var(--ink);font-weight:600}
+  .callout ul{list-style:none;margin:0;padding:0}
+  /* 层次：note=中性说明（弱），key=核心结论（强） */
+  .callout.note{background:#F4F8F6;border-color:#E4EBE8}
+  .callout.note .co-label{background:transparent;border:1px solid var(--teal-700);color:var(--teal-700)}
+  .callout.note p{color:var(--ink-2);font-weight:600}
+  .callout.note .co-sub{color:var(--muted)}
+  .callout.key{background:linear-gradient(135deg,#DCF0E7 0%,#C6E5D8 100%);border-color:var(--mint-300)}
+  .callout.key .co-label{background:var(--teal-900)}
+  .callout.key p{font-size:16.5px}
+  /* 折叠组件 */
+  .acc{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden}
+  .acc-head{
+    width:100%;display:flex;align-items:center;gap:14px;background:#fff;border:none;cursor:pointer;
+    padding:18px 22px;text-align:left;font-family:inherit;transition:background .2s;
+  }
+  .acc-head:hover{background:var(--mint-50)}
+  .acc-ico{
+    flex-shrink:0;width:30px;height:30px;border-radius:9px;background:var(--mint-100);color:var(--teal-700);
+    display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700;
+  }
+  .acc-ico::before{content:"+";line-height:1}
+  .acc-title{flex:1;font-size:16.5px;font-weight:700;color:var(--teal-900)}
+  .acc-tag{flex-shrink:0;font-size:12.5px;color:var(--muted)}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .acc-inner{margin:0 14px;padding:14px 20px 18px;border-top:1px dashed var(--line)}
+  .acc.open .acc-head{background:var(--mint-50)}
+  .acc.open .acc-ico::before{content:"−"}
+  .base-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .acc-sub{font-size:14.5px;color:var(--ink-2);margin-bottom:12px}
+  /* 四大建设：仿原文排版 */
+  .pain-list{list-style:none;margin:6px 0 2px 20px}
+  .pain-list li{position:relative;padding-left:16px;margin-bottom:5px;font-size:14.5px;color:var(--ink-2)}
+  .pain-list li::before{content:"•";position:absolute;left:0;color:var(--teal-500);font-weight:700}
+  .sub-cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 12px}
+  .sub-cards2{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 12px}
+  .sub-card{border-radius:10px;padding:10px 12px;border:1px solid rgba(20,90,70,.05)}
+  .sub-card h4{font-size:13.5px;margin-bottom:6px;color:var(--teal-900);white-space:nowrap;letter-spacing:0}
+  .sub-card p{font-size:13.5px;color:var(--ink-2);line-height:1.7;margin:0;text-align:justify}
+  .sub-c1{background:#EFF6FF}
+  .sub-c2{background:#F5F3FF}
+  .sub-c3{background:#FDF2F8}
+  .sub-c5{background:#EEF7F3}
+  .foot-box{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-top:10px}
+  .foot-box p{margin:0;font-size:14.5px;color:var(--ink)}
+  .foot-box .foot-note{font-size:13px;color:var(--muted);margin-top:4px;font-weight:400}
+  .pos-label{font-size:14px;font-weight:700;color:var(--teal-900);margin:10px 0 6px}
+  .not-line{font-size:14.5px;color:var(--ink-2);margin-bottom:7px;line-height:1.9}
+  .not-line .x{color:#9AA6A1;font-weight:700;margin:0 3px}
+  .but-line{font-size:14.5px;color:var(--ink);font-weight:600;margin-bottom:4px}
+  .but-line .ok{color:var(--teal-600);font-weight:700;margin:0 3px}
+  .kw-line{font-size:14.5px;color:var(--ink-2);margin-bottom:8px;text-align:justify}
+  .kw-line b{color:var(--teal-900)}
+  .inline-list{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+  .inline-list span{font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 12px;color:var(--ink-2)}
+  /* 应用矩阵 */
+  .matrix th:first-child{background:var(--teal-900);color:#fff}
+  .matrix td:first-child{background:var(--mint-50);color:var(--teal-900);font-weight:700;white-space:nowrap}
+  .matrix td.lv{background:var(--mint-100)}
+  .matrix-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:-6px 0 8px}
+  .matrix-legend b{color:var(--teal-700)}
+  /* FDE 流程 */
+  .fde-flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px;margin:18px 0 6px}
+  .fde-node{
+    flex:1 1 140px;background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 12px;text-align:center;box-shadow:var(--shadow);min-width:132px;
+  }
+  .fde-node .n{width:28px;height:28px;margin:0 auto 8px;border-radius:50%;background:var(--grad);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px}
+  .fde-node b{display:block;font-size:14.5px;color:var(--teal-900);margin-bottom:4px}
+  .fde-node small{font-size:12px;color:var(--muted);line-height:1.5;display:block}
+  .fde-arrow{align-self:center;color:var(--teal-500);font-size:20px;font-weight:700;padding:0 2px}
+  .fde-loop{text-align:center;font-size:13px;color:var(--teal-700);margin:10px 0 18px;background:var(--mint-50);border:1px dashed var(--mint-300);border-radius:10px;padding:8px 14px;display:inline-block;width:100%}
+  /* 三位一体 */
+  .tri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:16px 0 8px}
+  .tri{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .tri .tri-no{font-size:12.5px;font-weight:700;color:var(--teal-600);letter-spacing:2px;margin-bottom:6px}
+  .tri h4{font-size:16.5px;color:var(--teal-900);margin-bottom:10px}
+  .tri .q{font-size:13px;color:var(--muted);margin-bottom:10px}
+  .tri ul{list-style:none}
+  .tri ul li{font-size:14px;padding-left:18px;position:relative;margin-bottom:6px}
+  .tri ul li::before{content:"·";position:absolute;left:2px;color:var(--teal-500);font-weight:700}
+  .formula{
+    text-align:center;font-size:19px;font-weight:700;color:var(--teal-900);
+    background:var(--grad-soft);border:1px solid var(--mint-200);border-radius:var(--radius);
+    padding:20px 24px;margin:10px 0 6px;letter-spacing:1px;
+  }
+  .formula .plus{color:var(--teal-500);margin:0 12px}
+  /* 结语 */
+  .closing{
+    background:var(--grad-soft);border-radius:20px;padding:48px 40px;text-align:center;margin:44px 0 20px;
+    position:relative;overflow:hidden;
+  }
+  .closing::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.65),transparent 70%);top:-90px;right:-60px}
+  .closing p{font-size:19px;color:var(--teal-900);font-weight:600;line-height:2;position:relative;z-index:1}
+  .closing small{display:block;margin-top:14px;font-size:13.5px;color:var(--teal-700);letter-spacing:3px}
+  /* 页脚 */
+  footer{background:#0B4F43;color:#CFE8E0;margin-top:48px;padding:34px 24px 40px}
+  .foot-inner{max-width:1100px;margin:0 auto;font-size:13.5px;line-height:2.1}
+  .foot-inner .f1{font-size:15px;font-weight:700;color:#fff;margin-bottom:10px;letter-spacing:1px}
+  .foot-inner .f2{margin-bottom:6px}
+  .foot-inner a{color:#A9D8C8;text-decoration:none}
+  .foot-inner a:hover{color:#fff}
+  .foot-sub{opacity:.75;margin-top:12px;font-size:12.5px}
+  /* 返回顶部 */
+  #backTop{
+    position:fixed;right:26px;bottom:30px;width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--grad);color:#fff;font-size:20px;box-shadow:0 6px 18px rgba(14,122,102,.35);
+    opacity:0;pointer-events:none;transition:opacity .3s;z-index:999;
+  }
+  #backTop.show{opacity:1;pointer-events:auto}
+  /* 响应式 */
+  @media(max-width:1100px){
+    .sub-cards3{grid-template-columns:1fr}
+  }
+  @media(max-width:900px){
+    .vs-grid{grid-template-columns:1fr}
+    .vs-arrow{transform:rotate(90deg);padding:6px 0}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .tri-grid{grid-template-columns:1fr}
+    .base-grid{grid-template-columns:1fr}
+    .sub-cards3{grid-template-columns:1fr}
+    .hero h1{font-size:32px}
+    .hero-inner{padding:56px 20px 44px}
+    .container{padding:0 18px}
+    .sec-head{padding:16px 18px}
+    .sec-head h2{font-size:19px}
+    .nav-brand{display:none}
+    .nav-toggle span{display:none}
+  }
+  @media(max-width:520px){
+    .steps{grid-template-columns:1fr}
+    .fde-flow{flex-direction:column}
+    .fde-arrow{transform:rotate(90deg)}
+    .sub-cards2{grid-template-columns:1fr}
+    .closing{padding:36px 22px}
+    .closing p{font-size:16px}
+  }
+  @media print{
+    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    #topNav,#backTop,#progress{display:none}
+    section{scroll-margin-top:0}
+    body{font-size:12.5px}
+    .acc-body{max-height:none!important}
+    .acc{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">成塾数科 · 企业AI转型解决方案</div>
+    <h1>制造企业<span class="grad">AI转型</span>解决方案</h1>
+    <p class="hero-sub justify">从"业务有没有被记录"走向"组织有没有能力持续感知、学习、决策和进化"——以组织能力底座承接AI价值，让AI成为制造企业的下一个核心竞争力。</p>
+    <div class="hero-chips">
+      <span>L1→L4 四阶段路线</span>
+      <span>四大组织能力底座</span>
+      <span>FDE 五步方法论</span>
+      <span>三位一体交付模式</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ 吸顶目录 ============ -->
+<nav id="topNav">
+  <div class="nav-inner">
+    <div class="nav-brand">制造企业<b>AI转型</b>解决方案</div>
+    <div class="nav-links">
+      <a href="#s1">一、升级动因</a>
+      <a href="#s2">二、四阶段路线</a>
+      <a href="#s3">三、能力底座</a>
+      <a href="#s4">四、应用矩阵</a>
+      <a href="#s5">五、FDE方法论</a>
+      <a href="#s6">六、交付模式</a>
+      <a href="#closing">结语</a>
+    </div>
+    <button class="nav-toggle" id="toggleAll"><span>全部</span>展开/收起</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ============ 一、为什么制造企业需要AI升级 ============ -->
+<section id="s1">
+  <div class="sec-head">
+    <div class="sec-no">一</div>
+    <div><h2>为什么制造企业需要AI升级</h2><p>竞争范式已经改变：从"规模制胜"到"组织制胜"</p></div>
+  </div>
+
+  <div class="vs-grid">
+    <div class="vs-card past">
+      <span class="vs-label">过去竞争</span>
+      <h4>制造企业竞争 = 硬实力的比拼</h4>
+      <ul>
+        <li>设备能力</li>
+        <li>制造成本</li>
+        <li>规模优势</li>
+      </ul>
+    </div>
+    <div class="vs-arrow">→</div>
+    <div class="vs-card future">
+      <span class="vs-label">未来竞争</span>
+      <h4>制造企业竞争 = 组织软实力的比拼</h4>
+      <ul>
+        <li>组织效率</li>
+        <li>知识复用</li>
+        <li>决策速度</li>
+        <li>创新能力</li>
+      </ul>
+    </div>
+  </div>
+  <p class="vs-foot">竞争公式变了，但大量制造企业仍然依赖传统管理模式</p>
+
+  <div class="card">
+    <h3>传统管理模式的五大依赖</h3>
+    <div class="chips">
+      <span>老板经验驱动经营</span>
+      <span>干部依靠个人能力管理</span>
+      <span>数据依靠Excel记录</span>
+      <span>知识沉淀在个人电脑</span>
+      <span>管理依靠会议推动</span>
+    </div>
+    <p class="justify">这种模式在企业规模较小时有效，但当组织复杂度提升后，会出现明显瓶颈。老板愁的问题，可以抽象为四类：</p>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>老板焦虑</th><th>痛点表现</th><th>本质问题</th></tr></thead>
+      <tbody>
+        <tr><td><b>看不清企业</b></td><td>老板每天面对大量信息，但信息很多 ≠ 经营透明</td><td>信息（数据）离散</td></tr>
+        <tr><td><b>战略不落地</b></td><td>会很多，形成的待办事项很多，到头来没几件真落地</td><td>组织执行能力不足</td></tr>
+        <tr><td><b>干部带不动</b></td><td>老板最大的无奈："不是员工不努力，是干部不会管理。"</td><td>管理能力不足</td></tr>
+        <tr><td><b>经验留不住</b></td><td>竞争力来自工艺经验、技术诀窍、客户经验——但这些东西在人的脑子里</td><td>知识资产未沉淀</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 二、四阶段路线图 ============ -->
+<section id="s2">
+  <div class="sec-head">
+    <div class="sec-no">二</div>
+    <div><h2>企业AI升级"四阶段"路线图</h2><p>价值逐级上移：从员工效率到组织智能</p></div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="bar"></div>
+      <div class="step-body">
+        <div class="lv"><span class="tag tag-l1">L1</span><b>个人生产力</b></div>
+        <div class="who">价值对象：员工</div>
+        <div class="goal">核心目标：人人会用AI</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="bar"></div>
+      <div class="step-body">
+        <div class="lv"><span class="tag tag-l2">L2</span><b>团队协同</b></div>
+        <div class="who">价值对象：管理者</div>
+        <div class="goal">核心目标：部门高效协同</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="bar"></div>
+      <div class="step-body">
+        <div class="lv"><span class="tag tag-l3">L3</span><b>业务智能</b></div>
+        <div class="who">价值对象：业务负责人</div>
+        <div class="goal">核心目标：AI增强业务能力</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="bar"></div>
+      <div class="step-body">
+        <div class="lv"><span class="tag tag-l4">L4</span><b>组织智能</b></div>
+        <div class="who">价值对象：老板</div>
+        <div class="goal">核心目标：AI辅助经营决策</div>
+      </div>
+    </div>
+  </div>
+  <p class="step-note">▼ 价值对象逐级上移：员工 → 管理者 → 业务负责人 → 老板；改造深度逐级加深</p>
+</section>
+
+<!-- ============ 三、组织能力底座 ============ -->
+<section id="s3">
+  <div class="sec-head">
+    <div class="sec-no">三</div>
+    <div><h2>支撑AI升级的组织能力底座</h2><p>AI不是凭空创造能力，而是补齐数字化没解决的"组织能力基础设施缺口"</p></div>
+  </div>
+
+  <div class="vs-grid">
+    <div class="vs-card past">
+      <span class="vs-label">过去数字化建设</span>
+      <h4>业务系统基础设施</h4>
+      <ul>
+        <li><b>ERP</b>：管财务、订单、库存</li>
+        <li><b>MES</b>：管生产执行</li>
+        <li><b>CRM</b>：管客户</li>
+        <li><b>PLM</b>：管产品</li>
+      </ul>
+    </div>
+    <div class="vs-arrow">→</div>
+    <div class="vs-card future">
+      <span class="vs-label">AI时代需要</span>
+      <h4>组织能力基础设施</h4>
+      <ul>
+        <li>持续感知</li>
+        <li>持续学习</li>
+        <li>持续决策</li>
+        <li>持续进化</li>
+      </ul>
+    </div>
+  </div>
+  <p class="vs-foot">业务系统解决的是"业务有没有被记录"；AI时代企业需要的是"组织有没有能力持续感知、学习、决策和进化"</p>
+
+  <div class="acc open">
+    <button class="acc-head" aria-expanded="true">
+      <span class="acc-ico"></span>
+      <span class="acc-title">为什么不能先做Agent应用？——两个反例</span>
+      <span class="acc-tag">点击展开/收起</span>
+    </button>
+    <div class="acc-body"><div class="acc-inner">
+      <h3 style="font-size:16px">反例一：先做"AI质量助手"</h3>
+      <p class="justify">很多企业会想："质量问题很多，做一个AI质量助手。"听起来合理，但AI需要什么？它需要：<b>历史质量异常记录、不良原因分析、改善措施、工艺参数、专家经验</b>。</p>
+      <div class="chips" style="margin-top:6px"><span>现实：数据在哪里？</span><span>Excel里一份</span><span>微信群里几条</span><span>老师傅脑子里</span></div>
+      <div class="callout plain"><p>结果：AI没有知识，只能回答——"请联系质量部门。"</p></div>
+      <h3 style="font-size:16px;margin-top:20px">反例二：先做"AI知识库"</h3>
+      <p class="justify">很多企业开始建设知识库。<b>结果：员工不用。</b>为什么？因为只是把电脑文件搬到云端——几万个文件：没有分类、没有结构、没有业务场景。</p>
+      <div class="callout plain"><p>结果：AI面对的是"文件仓库"，不是"企业知识"。</p></div>
+      <div class="callout note">
+        <span class="co-label">根源</span>
+        <p>AI应用失败的根源，不是技术问题，而是企业缺少支撑AI运行的组织能力基础设施。</p>
+        <p class="co-sub">先做Agent，往往"有AI、无知识"；先做知识库，往往"有文件、无结构"——两者都缺了组织能力底座。</p>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="callout key">
+    <span class="co-label">核心观点</span>
+    <p>制造企业AI转型第一步，不应该建设AI应用，而应该建设"组织能力底座"。</p>
+    <p class="co-sub">原因：AI应用放大的是企业已有能力，而不会自动创造企业能力。如果企业没有基础，AI只会把低效流程自动化、把混乱数据快速放大。</p>
+  </div>
+
+  <div class="base-grid">
+    <div class="acc open">
+      <button class="acc-head" aria-expanded="true">
+        <span class="acc-ico"></span>
+        <span class="acc-title">第一建设：协同执行底座</span>
+        <span class="acc-tag">基础之基</span>
+      </button>
+      <div class="acc-body"><div class="acc-inner">
+        <p class="acc-sub">——让企业所有关键业务活动进入在线协同系统</p>
+        <p class="justify" style="font-size:14.5px">制造企业长期存在一个问题：大量业务活动没有被信息系统覆盖。于是：</p>
+        <ul class="pain-list">
+          <li>数据沉淀在Excel</li>
+          <li>协作发生在微信群</li>
+          <li>进度依靠人工追踪</li>
+          <li>管理依赖会议推动</li>
+        </ul>
+        <p class="justify" style="font-size:14.5px">企业真正缺少的不是更多系统，而是一个能够承载"轻量业务场景"的协同平台，实现：</p>
+        <div class="sub-cards3">
+          <div class="sub-card sub-c1"><h4>» 业务对象在线化</h4><p>将：生产、质量、销售、人事等领域要管理的对象数字化。</p></div>
+          <div class="sub-card sub-c2"><h4>» 业务过程在线化</h4><p>围绕业务对象，实现：任务分派、过程跟踪、异常闭环。</p></div>
+          <div class="sub-card sub-c3"><h4>» 经营管理在线化</h4><p>将：战略目标、会议决策、经营督办，纳入组织协同体系。</p></div>
+        </div>
+        <div class="foot-box">
+          <p><b>核心工具：AI表格。</b></p>
+          <p class="foot-note">定位：制造企业轻量业务数字化平台（它承载的是：系统没有覆盖的业务与管理场景）。</p>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc open">
+      <button class="acc-head" aria-expanded="true">
+        <span class="acc-ico"></span>
+        <span class="acc-title">第二建设：数据资产底座</span>
+        <span class="acc-tag">统一事实</span>
+      </button>
+      <div class="acc-body"><div class="acc-inner">
+        <p class="acc-sub">——让企业拥有统一事实，从"数据记录"走向"数据经营"</p>
+        <p class="justify" style="font-size:14.5px">企业数据现状：在ERP/MES/CRM中，有核心交易数据（订单、库存、生产、财务）；但是，大量的管理数据、过程数据存在于Excel、微信群、个人电脑中。</p>
+        <p class="justify" style="font-size:14.5px">所以问题不是"没有系统"，而是：企业缺少覆盖业务运营全过程的数据沉淀方式。</p>
+        <p class="pos-label">定位：</p>
+        <p class="not-line">不是：<span class="x">✗</span>建数据中台　<span class="x">✗</span>接入ERP/MES/CRM所有数据　<span class="x">✗</span>做复杂数据治理</p>
+        <p class="but-line">而是：<span class="ok">✓</span>建立企业级业务数据化工作方式</p>
+        <div class="sub-cards2">
+          <div class="sub-card sub-c5"><h4>» 数据采集能力</h4><p>从：Excel记录→业务数据资产</p></div>
+          <div class="sub-card sub-c3"><h4>» 智能分析能力</h4><p>这是AI时代区别于传统Excel和ERP的关键</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc open">
+      <button class="acc-head" aria-expanded="true">
+        <span class="acc-ico"></span>
+        <span class="acc-title">第三建设：知识资产底座</span>
+        <span class="acc-tag">可继承经验</span>
+      </button>
+      <div class="acc-body"><div class="acc-inner">
+        <p class="acc-sub">——让企业拥有可继承的经验</p>
+        <p class="justify" style="font-size:14.5px">制造企业最大的资产：经验。但是传统模式：经验 = 人。</p>
+        <p class="justify" style="font-size:14.5px">AI时代：经验必须变成资产。</p>
+        <p class="justify" style="font-size:14.5px">所以，必须建设：企业知识资产中心。不是简单文件库，而是：</p>
+        <div class="sub-cards2">
+          <div class="sub-card sub-c1"><h4>» 文件资产化</h4><p>电脑文件→在线文档→结构化知识</p></div>
+          <div class="sub-card sub-c2"><h4>» 经验资产化</h4><p>老师傅经验→案例→规则→AI可调用知识。</p></div>
+        </div>
+      </div></div>
+    </div>
+
+    <div class="acc open">
+      <button class="acc-head" aria-expanded="true">
+        <span class="acc-ico"></span>
+        <span class="acc-title">第四建设：业务能力底座</span>
+        <span class="acc-tag">专家可复制</span>
+      </button>
+      <div class="acc-body"><div class="acc-inner">
+        <p class="acc-sub">——让专家能力可复制</p>
+        <p class="kw-line"><b>拆解：</b>各职能领域专家如何判断？依据什么？流程是什么？经验规则是什么？</p>
+        <p class="kw-line"><b>形成：</b>业务能力模型。</p>
+        <p class="kw-line"><b>然后：</b>AI才能成为业务专家（本质：企业开始拥有"数字员工"）。</p>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 四、应用矩阵 ============ -->
+<section id="s4">
+  <div class="sec-head">
+    <div class="sec-no">四</div>
+    <div><h2>AI价值层 × 组织能力底座应用矩阵</h2><p>横看是底座演进，竖看是价值升级——每一个底座在每一级价值层都有落点</p></div>
+  </div>
+
+  <div class="matrix-legend"><b>阅读指引：</b>行 = 四大组织能力底座；列 = L1→L4 价值层级逐级上移</div>
+  <div class="tbl-wrap">
+    <table class="matrix">
+      <thead>
+        <tr><th>组织能力底座 ＼ 价值层</th><th>L1 员工效率</th><th>L2 团队协同</th><th>L3 业务智能</th><th>L4 组织智能</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>协同执行底座</td>
+          <td class="lv">AI办公（文档创作、AI表格、AI听记）</td>
+          <td class="lv">目标管理、会议管理、业务管理</td>
+          <td class="lv">AI督办任务、追踪异常、管理与业务答疑</td>
+          <td class="lv">战略解码、经营闭环、组织执行力提升</td>
+        </tr>
+        <tr>
+          <td>数据资产底座</td>
+          <td class="lv">个人数据查询、AI数据分析助手</td>
+          <td class="lv">数据自动汇总、部门经营看板</td>
+          <td class="lv">业务分析模型、预测预警模型</td>
+          <td class="lv">企业经营驾驶舱、经营分析大模型</td>
+        </tr>
+        <tr>
+          <td>知识资产底座</td>
+          <td class="lv">AI问答</td>
+          <td class="lv">部门知识库</td>
+          <td class="lv">专家经验库</td>
+          <td class="lv">企业知识大脑</td>
+        </tr>
+        <tr>
+          <td>业务能力底座</td>
+          <td class="lv">个人AI应用技能提升</td>
+          <td class="lv">岗位Agent</td>
+          <td class="lv">专家Agent</td>
+          <td class="lv">经营Agent</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ 五、FDE方法论 ============ -->
+<section id="s5">
+  <div class="sec-head">
+    <div class="sec-no">五</div>
+    <div><h2>基于FDE理念的AI组织转型方法论</h2><p>从"系统需求出发"转向"企业经营问题出发"</p></div>
+  </div>
+
+  <div class="card">
+    <div class="vs-grid" style="margin-bottom:6px">
+      <div class="vs-card past">
+        <span class="vs-label">传统数字化建设</span>
+        <ul>
+          <li>客户提出需求</li>
+          <li>软件选型</li>
+          <li>系统实施</li>
+        </ul>
+      </div>
+      <div class="vs-arrow">→</div>
+      <div class="vs-card future">
+        <span class="vs-label">AI时代需要</span>
+        <ul>
+          <li>找到影响企业发展的关键经营问题</li>
+          <li>通过AI重新设计组织能力和工作方式</li>
+        </ul>
+      </div>
+    </div>
+    <p class="justify">基于 FDE（Field Digital Engineer）理念，我方采用五步方法，帮助企业找到AI转型最小价值闭环。</p>
+  </div>
+
+  <div class="fde-flow">
+    <div class="fde-node"><div class="n">1</div><b>经营洞察</b><small>找到老板真正关心的经营问题</small></div>
+    <div class="fde-arrow">→</div>
+    <div class="fde-node"><div class="n">2</div><b>组织诊断</b><small>判断企业当前AI成熟阶段</small></div>
+    <div class="fde-arrow">→</div>
+    <div class="fde-node"><div class="n">3</div><b>能力建模</b><small>从业务问题抽象AI应用场景</small></div>
+    <div class="fde-arrow">→</div>
+    <div class="fde-node"><div class="n">4</div><b>MVP设计</b><small>找到第一个价值闭环</small></div>
+    <div class="fde-arrow">→</div>
+    <div class="fde-node"><div class="n">5</div><b>AI运营迭代</b><small>让AI能力持续进化</small></div>
+  </div>
+  <div class="fde-loop">↺ 五步形成闭环：AI运营迭代持续发现新业务痛点与AI机会 → 回到经营洞察，开启新一轮价值闭环</div>
+
+  <div class="acc open">
+    <button class="acc-head" aria-expanded="true"><span class="acc-ico"></span><span class="acc-title">Step 1 · 经营洞察</span><span class="acc-tag">从战略与经营视角出发，而非技术应用</span></button>
+    <div class="acc-body"><div class="acc-inner">
+      <p class="acc-sub">目标：从企业战略和经营视角出发，识别AI转型机会。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>诊断方向</th><th>核心问题</th><th>典型表现</th><th>对应组织能力</th></tr></thead>
+          <tbody>
+            <tr><td><b>经营透明度</b></td><td>企业是否看得清？</td><td>经营数据分散、业务状态无法实时掌握</td><td>组织数据底座</td></tr>
+            <tr><td><b>执行效率</b></td><td>企业是否管得住？</td><td>目标无法分解、会议推动事项、任务靠人工追踪</td><td>组织协同底座</td></tr>
+            <tr><td><b>能力复制</b></td><td>企业是否复制得了？</td><td>经验难沉淀、新人培养周期长、管理水平依赖个人</td><td>业务能力底座</td></tr>
+            <tr><td><b>知识沉淀</b></td><td>企业是否留下来？</td><td>文件散落、经验存在个人电脑、问题重复发生</td><td>知识资产底座</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout plain"><p>输出：《企业AI转型机会诊断报告》</p><p class="co-sub" style="color:var(--muted)">包含：企业经营痛点分析、AI转型机会识别、初步建设方向建议</p></div>
+    </div></div>
+  </div>
+
+  <div class="acc open">
+    <button class="acc-head" aria-expanded="true"><span class="acc-ico"></span><span class="acc-title">Step 2 · 组织能力诊断</span><span class="acc-tag">判断当前阶段，确定下一步建设重点</span></button>
+    <div class="acc-body"><div class="acc-inner">
+      <p class="acc-sub">目标：明确企业处于L1-L4哪个阶段，确定下一阶段建设重点。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>AI阶段</th><th>核心问题</th><th>诊断重点</th><th>典型现状</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag tag-l1">L1</span> 员工效率</td><td>员工是否会使用AI？</td><td>AI工具使用情况、员工办公方式</td><td>大量重复劳动，AI使用零散</td></tr>
+            <tr><td><span class="tag tag-l2">L2</span> 团队协同</td><td>部门是否在线运行？</td><td>业务协同方式、Excel使用情况</td><td>大量业务依赖Excel</td></tr>
+            <tr><td><span class="tag tag-l3">L3</span> 业务智能</td><td>业务是否具备AI增强条件？</td><td>数据积累、业务模型、专家经验</td><td>有数据但缺少分析和应用</td></tr>
+            <tr><td><span class="tag tag-l4">L4</span> 组织智能</td><td>企业是否具备AI经营能力？</td><td>经营数据体系、知识体系</td><td>依靠老板经验管理</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout plain"><p>输出：《AI组织成熟度评估报告》</p><p class="co-sub" style="color:var(--muted)">明确：当前阶段、核心短板、下一阶段建设路径</p></div>
+    </div></div>
+  </div>
+
+  <div class="acc open">
+    <button class="acc-head" aria-expanded="true"><span class="acc-ico"></span><span class="acc-title">Step 3 · AI机会建模</span><span class="acc-tag">避免"为了AI而AI"</span></button>
+    <div class="acc-body"><div class="acc-inner">
+      <p class="acc-sub">目标：找到真正创造业务价值的应用场景。</p>
+      <div class="chips" style="margin-top:0"><span>业务问题 → 业务对象 → 数据资产 → AI能力</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>评估维度</th><th>判断标准</th><th>关键问题</th></tr></thead>
+          <tbody>
+            <tr><td><b>业务价值</b></td><td>是否影响经营结果</td><td>是否提升效率、降低成本、减少风险？</td></tr>
+            <tr><td><b>发生频率</b></td><td>是否高频发生</td><td>是否每天/每周重复发生？</td></tr>
+            <tr><td><b>数据基础</b></td><td>是否能够沉淀数据</td><td>是否已有记录、历史案例？</td></tr>
+            <tr><td><b>AI适配度</b></td><td>是否适合AI增强</td><td>是否需要分析、判断、生成？</td></tr>
+            <tr><td><b>推广价值</b></td><td>是否可复制</td><td>是否可以推广到其他部门？</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout plain"><p>输出：《AI应用机会地图》</p><p class="co-sub" style="color:var(--muted)">形成：高价值、高频、高基础场景优先级排序</p></div>
+    </div></div>
+  </div>
+
+  <div class="acc open">
+    <button class="acc-head" aria-expanded="true"><span class="acc-ico"></span><span class="acc-title">Step 4 · AI转型MVP设计</span><span class="acc-tag">找到第一个价值闭环</span></button>
+    <div class="acc-body"><div class="acc-inner">
+      <div class="callout plain"><p>核心原则：AI转型不是一次性建设完整体系，而是用一个高价值、小范围、可验证的场景，推动组织能力形成。</p></div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>企业阶段</th><th>优先MVP</th><th>建设内容</th><th>形成能力</th></tr></thead>
+          <tbody>
+            <tr><td><span class="tag tag-l1">L1</span> 员工效率</td><td><b>AI办公助手</b></td><td>AI文档、AI问答、AI创作、AI会议</td><td>员工AI工作习惯</td></tr>
+            <tr><td><span class="tag tag-l2">L2</span> 团队协同</td><td><b>AI表格业务应用</b></td><td>质量管理、招聘管理、会议管理等轻应用</td><td>业务在线化、数据沉淀</td></tr>
+            <tr><td><span class="tag tag-l3">L3</span> 业务智能</td><td><b>AI业务助手</b></td><td>质量助手、研发助手、销售助手等</td><td>专家经验复制</td></tr>
+            <tr><td><span class="tag tag-l4">L4</span> 组织智能</td><td><b>AI经营助手</b></td><td>经营分析、风险预测、战略辅助决策</td><td>组织智能化</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout plain"><p>输出：《AI转型MVP实施方案》</p><p class="co-sub" style="color:var(--muted)">包括：场景选择、业务流程设计、数据设计、AI能力设计、实施计划</p></div>
+    </div></div>
+  </div>
+
+  <div class="acc open">
+    <button class="acc-head" aria-expanded="true"><span class="acc-ico"></span><span class="acc-title">Step 5 · AI运营迭代</span><span class="acc-tag">让AI能力持续进化</span></button>
+    <div class="acc-body"><div class="acc-inner">
+      <p class="acc-sub">目标：避免AI项目成为一次性交付，而是形成可持续运营体系。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>运营方向</th><th>核心工作</th><th>价值</th></tr></thead>
+          <tbody>
+            <tr><td><b>场景运营</b></td><td>持续发现业务痛点和AI机会</td><td>扩大AI应用范围</td></tr>
+            <tr><td><b>数据运营</b></td><td>完善业务数据质量</td><td>提升AI分析准确性</td></tr>
+            <tr><td><b>知识运营</b></td><td>沉淀案例、经验、规则</td><td>形成企业知识资产</td></tr>
+            <tr><td><b>能力运营</b></td><td>优化AI助手和Agent</td><td>提升AI应用效果</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- ============ 六、三位一体交付模式 ============ -->
+<section id="s6">
+  <div class="sec-head">
+    <div class="sec-no">六</div>
+    <div><h2>基于FDE理念的三位一体交付模式</h2><p>咨询设计 + 平台建设 + 运营陪跑 = 完整闭环</p></div>
+  </div>
+
+  <div class="formula">AI组织建设解决方案<span class="plus">=</span>咨询设计<span class="plus">+</span>平台建设<span class="plus">+</span>运营陪跑</div>
+
+  <div class="tri-grid">
+    <div class="tri">
+      <div class="tri-no">01 · 咨询设计</div>
+      <h4>建设什么？</h4>
+      <p class="q">解决"方向与路径"问题</p>
+      <ul>
+        <li>AI成熟度诊断</li>
+        <li>组织能力评估</li>
+        <li>AI转型路线图</li>
+        <li>MVP规划</li>
+      </ul>
+    </div>
+    <div class="tri">
+      <div class="tri-no">02 · AI平台建设</div>
+      <h4>如何承载？</h4>
+      <p class="q">解决"承载与落地"问题</p>
+      <ul>
+        <li>AI办公底座</li>
+        <li>AI表格业务应用</li>
+        <li>知识库</li>
+        <li>AI助手</li>
+      </ul>
+    </div>
+    <div class="tri">
+      <div class="tri-no">03 · 运营陪跑</div>
+      <h4>如何真正改变？</h4>
+      <p class="q">解决"持续与进化"问题</p>
+      <ul>
+        <li>推广培训</li>
+        <li>场景运营</li>
+        <li>数据治理</li>
+        <li>AI能力迭代</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <p class="justify">基于FDE理念，我方<b>不是从软件需求出发，而是从企业经营问题出发</b>，通过组织诊断、业务抽象和AI能力设计，找到企业AI转型最小价值闭环（MVP），以业务应用推动数据、知识和协同能力沉淀，最终实现<b>从数字化组织向AI组织的演进</b>。</p>
+  </div>
+</section>
+
+<!-- ============ 结语 ============ -->
+<section id="closing">
+  <div class="closing">
+    <p>思维决定上限，工具决定下限。<br>有了大模型之后，我们的下限已经很高了，这时就要提升我们的上限——<br>提升解构问题、定义问题的能力，让想象力真正成为生产力。</p>
+    <small>—— 把AI变成制造企业的下一个核心竞争力</small>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ 页脚 ============ -->
+<footer>
+  <div class="foot-inner">
+    <div class="f1">方案提供：成塾数科 ©2026</div>
+    <div class="f2">📮 办公地址：福建·泉州·丰泽</div>
+    <div class="f2">📞 联系我们：<a href="tel:15396439139">15396439139</a></div>
+    <div class="foot-sub">制造企业AI转型解决方案 · 成塾数科出品</div>
+  </div>
+</footer>
+
+<button id="backTop" title="返回顶部">↑</button>
+
+<script>
+  // 吸顶目录高亮
+  var links=document.querySelectorAll('.nav-links a');
+  var sections=[];
+  links.forEach(function(a){var s=document.querySelector(a.getAttribute('href'));if(s)sections.push({a:a,s:s})});
+  function onScroll(){
+    var y=window.scrollY||document.documentElement.scrollTop;
+    // 进度条
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    document.getElementById('progress').style.width=(h>0?(y/h*100):0)+'%';
+    // 目录高亮
+    var cur=null;
+    sections.forEach(function(item){if(item.s.offsetTop-100<=y)cur=item});
+    links.forEach(function(a){a.classList.remove('active')});
+    if(cur)cur.a.classList.add('active');
+    // 返回顶部
+    document.getElementById('backTop').classList.toggle('show',y>600);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  // 折叠展开
+  var accs=document.querySelectorAll('.acc');
+  accs.forEach(function(acc){
+    var head=acc.querySelector('.acc-head');
+    var body=acc.querySelector('.acc-body');
+    // 页面加载时：默认展开的组件直接显示内容
+    if(acc.classList.contains('open')){body.style.maxHeight='none'}
+    head.addEventListener('click',function(){
+      var open=acc.classList.toggle('open');
+      head.setAttribute('aria-expanded',open?'true':'false');
+      if(open){body.style.maxHeight=body.scrollHeight+'px';setTimeout(function(){body.style.maxHeight='none'},500)}
+      else{body.style.maxHeight=body.scrollHeight+'px';requestAnimationFrame(function(){body.style.maxHeight='0px'})}
+    });
+  });
+  // 展开/收起全部
+  document.getElementById('toggleAll').addEventListener('click',function(){
+    var anyClosed=Array.prototype.some.call(accs,function(a){return !a.classList.contains('open')});
+    accs.forEach(function(acc){
+      var open=anyClosed;var head=acc.querySelector('.acc-head');var body=acc.querySelector('.acc-body');
+      acc.classList.toggle('open',open);head.setAttribute('aria-expanded',open?'true':'false');
+      body.style.maxHeight=open?(body.scrollHeight+'px'):'0px';
+      if(open)setTimeout(function(){body.style.maxHeight='none'},500);
+    });
+  });
+
+  // 返回顶部
+  document.getElementById('backTop').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'})});
+</script>
+</body>
+</html>
